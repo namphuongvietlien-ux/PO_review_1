@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Cấu hình tập trung cho project - FILE MẪU
+Copy file này thành config.py và điền thông tin của bạn
+"""
+
+import os
+
+# OpenAI API Configuration
+# Thay đổi API key của bạn ở đây hoặc dùng environment variable
+OPENAI_API_KEY = os.getenv('OPENAI_API_KEY', "your-api-key-here")
+OPENAI_BASE_URL = os.getenv('OPENAI_BASE_URL', "https://api.chatanywhere.tech/v1")
+
+# Database Configuration
+DB_CONFIG = {
+    'host': os.getenv('DB_HOST', 'localhost'),
+    'user': os.getenv('DB_USER', 'root'),
+    'password': os.getenv('DB_PASSWORD', ''),
+    'database': os.getenv('DB_NAME', 'po'),
+    'charset': 'utf8mb4'
+}
+
+# Poppler Configuration (for OCR)
+POPPLER_PATH = os.getenv('POPPLER_PATH', r"C:\Tools\poppler-25.07.0\Library\bin")
+

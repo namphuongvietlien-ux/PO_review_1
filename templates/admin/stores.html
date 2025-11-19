@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Cửa hàng - Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-store"></i>
+            <h2>Admin Panel</h2>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/admin/orders" class="nav-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Đơn hàng</span>
+            </a>
+            <a href="/admin/stores" class="nav-item active">
+                <i class="fas fa-building"></i>
+                <span>Cửa hàng</span>
+            </a>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <i class="fas fa-user-circle"></i>
+                <div>
+                    <strong id="userFullName">-</strong>
+                    <small id="userStore">-</small>
+                </div>
+            </div>
+            <button id="logoutBtn" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Đăng xuất
+            </button>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-building"></i> Quản lý Cửa hàng</h1>
+            <div class="header-actions">
+                <button class="btn-primary" id="addStoreBtn">
+                    <i class="fas fa-plus"></i> Thêm cửa hàng
+                </button>
+            </div>
+        </header>
+        
+        <!-- Stores Table -->
+        <div class="content-card">
+            <div class="card-header">
+                <h2><i class="fas fa-list"></i> Danh sách cửa hàng</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table class="data-table" id="storesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Mã cửa hàng</th>
+                                <th>Tên cửa hàng</th>
+                                <th>PDF Format</th>
+                                <th>Mô tả</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="storesTableBody">
+                            <tr>
+                                <td colspan="7" class="text-center">Đang tải...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Store Modal (Add/Edit) -->
+    <div id="storeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="storeModalTitle">Thêm cửa hàng</h2>
+                <button class="modal-close" onclick="closeStoreModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="storeForm">
+                    <input type="hidden" id="storeId" name="id">
+                    
+                    <div class="form-group">
+                        <label for="storeCode">Mã cửa hàng <span class="required">*</span></label>
+                        <input type="text" id="storeCode" name="store_code" class="form-control" required 
+                               placeholder="VD: GO, BHX, EMART" maxlength="50">
+                        <small class="form-text">Mã duy nhất để nhận diện cửa hàng</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="storeName">Tên cửa hàng <span class="required">*</span></label>
+                        <input type="text" id="storeName" name="store_name" class="form-control" required 
+                               placeholder="VD: GO!, BHX, Emart" maxlength="255">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pdfFormat">PDF Format <span class="required">*</span></label>
+                        <select id="pdfFormat" name="pdf_format" class="form-control" required>
+                            <option value="">-- Chọn format --</option>
+                            <option value="GO_PURCHASE_NOTE">GO_PURCHASE_NOTE</option>
+                            <option value="BHX_PO">BHX_PO</option>
+                            <option value="EMART_PO">EMART_PO</option>
+                            <option value="COOP_PO">COOP_PO</option>
+                            <option value="GUARDIAN_PO">GUARDIAN_PO</option>
+                            <option value="KINGFOODMART_PO">KINGFOODMART_PO</option>
+                            <option value="ANNAM_PO">ANNAM_PO</option>
+                            <option value="MEGAMARKET_PO">MEGAMARKET_PO</option>
+                            <option value="LOTTE_PO">LOTTE_PO</option>
+                        </select>
+                        <small class="form-text">Format PDF được sử dụng cho cửa hàng này</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="storeDescription">Mô tả</label>
+                        <textarea id="storeDescription" name="description" class="form-control" rows="3" 
+                                  placeholder="Mô tả về cửa hàng..." maxlength="500"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="storeStatus">Trạng thái <span class="required">*</span></label>
+                        <select id="storeStatus" name="status" class="form-control" required>
+                            <option value="active">Hoạt động</option>
+                            <option value="inactive">Tạm ngưng</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="closeStoreModal()">Hủy</button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-save"></i> Lưu
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>
+
